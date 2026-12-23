@@ -137,8 +137,34 @@
       line-height: 1.65;
     }
 
+    .section-jump-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .section-jump-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.25rem 0.1rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .section-jump-nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     /* Section Headings */
     .section-title {
+      scroll-margin-top: 1.5rem;
       font-family: var(--font-serif);
       font-size: 1.5rem;
       font-weight: 400;
@@ -393,10 +419,9 @@
       border-radius: var(--radius);
       padding: 1.75rem;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-      display: grid;
-      grid-template-columns: minmax(320px, 44%) 1fr;
-      gap: 1.5rem;
-      align-items: start;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
       transition: border-color 0.15s ease;
     }
 
@@ -406,16 +431,18 @@
 
     .note-media {
       width: 100%;
+      aspect-ratio: 16 / 9;
       border-radius: 8px;
       overflow: hidden;
-      background: var(--bg);
+      background: #141715;
       border: 1px solid var(--border);
     }
 
     .note-media video {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       background: #141715;
     }
 
@@ -726,6 +753,13 @@
         <span class="hero-tag">Conversations &amp; Margin Notes on Inner Ecology</span>
         <h1>You Are More Than You</h1>
         <p>Quick, curious audio stories and illustrated book notes about the wild, living world inside and outside of you. What happens when we stop treating our bodies and brains like stubborn machines to fix, and start treating them like bustling internal gardens?</p>
+        <nav class="section-jump-nav" aria-label="Jump to section">
+          <a href="#episodes-heading">Episodes</a>
+          <span aria-hidden="true">·</span>
+          <a href="#notes-heading">Margin Notes</a>
+          <span aria-hidden="true">·</span>
+          <a href="#films-heading">Short Films</a>
+        </nav>
       </section>
 
       <!-- Episodes Section -->
@@ -816,7 +850,7 @@
             <ul class="takeaways">
               <li>Why how you eat matters: calming the vagus nerve with box breathing and thorough chewing before meals.</li>
               <li>Phase-by-phase nutrition to soothe stripped mucosa, starve opportunistic yeast, and re-seed flora.</li>
-              <li>Full range of foods to recover with including newly expanded global menu - from rice congee and dashi broth to simmered daikon, khichdi, and natto.</li>
+              <li>A wide recovery menu—from rice congee and dashi broth to simmered daikon, khichdi, and natto.</li>
             </ul>
 
             <div class="audio-player" data-audio="Audio/ep03-repoopulate.m4a" data-episode="Episode 3">
@@ -880,7 +914,7 @@
       <!-- Short Films & Garden Guides Section -->
       <section class="films-section" aria-labelledby="films-heading">
         <h2 id="films-heading" class="section-title">Short Films &amp; Garden Guides</h2>
-        <p class="films-intro">Animated introductions and zone walkthroughs with Chip, Fern, and Odo—paired with the quiet, client-side tools on fallow.garden.</p>
+        <p class="films-intro">Six short claymation guides featuring Odo (the tortoise), Chip (the rabbit), and Fern (the golden retriever)—plus the original two-part trailer from fallow.garden.</p>
 
         <div class="films-grid">
           <article class="film-card">
