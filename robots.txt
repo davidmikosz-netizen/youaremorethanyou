@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Prevent bots from aggressively scraping full audio binaries
-Disallow: /audio/
+Disallow: /Audio/
 
 # Optional: Sitemap location if you create one later
 Sitemap: https://youaremorethanyou.com/sitemap.xml

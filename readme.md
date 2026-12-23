@@ -16,9 +16,9 @@ The series serves as the audio companion to interactive web utilities hosted acr
 
 | Ep | Title | Focus | Companion App |
 |:---|:------|:------|:--------------|
-| **01** | **You Are a Habitat** | The gut-brain axis, vagus nerve signaling, and microbial chemistry (serotonin, GABA, cravings). | [Multitudes](https://fallow.garden/multitudes) |
-| **02** | **Your Body Is a Meadow** | The American Gut Project, dietary diversity, and the "30 plants a week" rule. | [Inner Meadow](https://fallow.garden/inner-meadow) |
-| **03** | **Your Body Is an Ancient Forest** | Reseeding after trauma (colonoscopy, antibiotics/C. diff), probiotic myths, and the science of FMT. | [Re-Poopulate](https://getrepoopulate.com) |
+| **01** | **You Are a Habitat** | The gut-brain axis, vagus nerve signaling, and microbial chemistry (serotonin, GABA, cravings). | [Multitudes](https://fallow.garden/episodes/multitudes/) |
+| **02** | **Your Body Is a Meadow** | The American Gut Project, dietary diversity, and the "30 plants a week" rule. | [Inner Meadow](https://fallow.garden/episodes/inner-meadow/) |
+| **03** | **Your Body Is an Ancient Forest** | Reseeding after trauma (colonoscopy, antibiotics/C. diff), probiotic myths, and the science of FMT. | [Re-Poopulate](https://getrepoopulate.com/) |
 
 ---
 

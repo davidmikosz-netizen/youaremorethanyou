@@ -4,10 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>You Are More Than You — Dispatches on Your Internal Ecosystem</title>
+  <link rel="canonical" href="https://youaremorethanyou.com/" />
+  <meta name="description" content="Audio episodes, short films, and illustrated margin notes on the gut-brain axis, attention, internal rewilding, and microbial ecology. Companion space to fallow.garden.">
+  <meta property="og:title" content="You Are More Than You — Dispatches on Your Internal Ecosystem" />
+  <meta property="og:description" content="Audio episodes, short films, and illustrated margin notes on the gut-brain axis, attention, internal rewilding, and microbial ecology. Companion space to fallow.garden." />
+  <meta property="og:url" content="https://youaremorethanyou.com/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
   <script data-goatcounter="https://youaremore.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>  
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <meta name="description" content="Audio episodes and illustrated margin notes on the gut-brain axis, attention, internal rewilding, and microbial ecology. Companion space to fallow.garden.">
   
   <style>
     :root {
@@ -18,6 +24,8 @@
       --accent: #2e4a38;
       --accent-soft: #e8eee9;
       --border: #e2ded7;
+      --control-border: #858f88;
+      --track-bg: #858f88;
       --line: #ece9e2;
       --radius: 12px;
       --font-serif: "Iowan Old Style", "Apple Garamond", "Baskerville", "Times New Roman", Georgia, serif;
@@ -56,6 +64,10 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.25rem 0;
       font-family: var(--font-serif);
       font-size: 1.2rem;
       font-weight: 600;
@@ -65,11 +77,14 @@
     }
 
     .ecosystem-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
       font-size: 0.85rem;
       color: var(--text-muted);
       text-decoration: none;
       border: 1px solid var(--border);
-      padding: 0.35rem 0.75rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 20px;
       transition: all 0.2s ease;
       white-space: nowrap;
@@ -79,6 +94,14 @@
       background-color: var(--accent-soft);
       color: var(--accent);
       border-color: var(--accent);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    video:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     /* Hero */
@@ -175,7 +198,7 @@
       font-weight: 500;
     }
 
-    .episode-card h2 {
+    .episode-card h3 {
       font-family: var(--font-serif);
       font-size: 1.6rem;
       line-height: 1.25;
@@ -267,23 +290,43 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.1rem;
     }
 
     .progress-bar {
       width: 100%;
-      height: 5px;
-      background: var(--border);
-      border-radius: 3px;
+      height: 34px;
+      background: transparent;
       appearance: none;
-      outline: none;
       cursor: pointer;
+    }
+
+    .progress-bar::-webkit-slider-runnable-track {
+      height: 5px;
+      background: var(--track-bg);
+      border-radius: 3px;
+    }
+
+    .progress-bar::-moz-range-track {
+      height: 5px;
+      background: var(--track-bg);
+      border-radius: 3px;
     }
 
     .progress-bar::-webkit-slider-thumb {
       appearance: none;
-      width: 12px;
-      height: 12px;
+      width: 14px;
+      height: 14px;
+      margin-top: -4.5px;
+      background: var(--accent);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .progress-bar::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border: none;
       background: var(--accent);
       border-radius: 50%;
       cursor: pointer;
@@ -317,12 +360,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
+      min-height: 40px;
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
       font-size: 0.85rem;
       text-decoration: none;
-      padding: 0.45rem 0.9rem;
+      padding: 0.55rem 0.95rem;
       border-radius: 6px;
       transition: all 0.15s ease;
     }
@@ -350,7 +394,7 @@
       padding: 1.75rem;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
       display: grid;
-      grid-template-columns: 200px 1fr;
+      grid-template-columns: minmax(320px, 44%) 1fr;
       gap: 1.5rem;
       align-items: start;
       transition: border-color 0.15s ease;
@@ -425,6 +469,108 @@
       line-height: 1.65;
     }
 
+    /* Short Films & Garden Guides Section */
+    .films-section {
+      margin-top: 4.5rem;
+    }
+
+    .films-intro {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: -0.85rem;
+      margin-bottom: 1.5rem;
+      max-width: 620px;
+    }
+
+    .films-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .film-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .film-card:hover {
+      border-color: #c7c1b5;
+    }
+
+    .film-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #141715;
+      border: 1px solid var(--border);
+    }
+
+    .film-media video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #141715;
+    }
+
+    .film-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .film-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .film-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .film-caption {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .film-footer {
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .film-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.25rem 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .film-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     /* Site Footer & Support Block */
     footer {
       margin-top: 5rem;
@@ -469,10 +615,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
+      min-height: 40px;
       font-size: 0.85rem;
       font-weight: 500;
       text-decoration: none;
-      padding: 0.45rem 0.85rem;
+      padding: 0.55rem 0.95rem;
       border-radius: 6px;
       transition: all 0.15s ease;
     }
@@ -490,13 +637,13 @@
 
     .btn-contact {
       color: var(--text-muted);
-      border: 1px solid var(--border);
+      border: 1px solid var(--control-border);
       background-color: transparent;
     }
 
     .btn-contact:hover {
       color: var(--text);
-      border-color: var(--text-muted);
+      border-color: var(--accent);
     }
 
     .footer-bottom {
@@ -510,6 +657,10 @@
     }
 
     .footer-bottom a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.25rem 0.15rem;
       color: var(--accent);
       text-decoration: none;
     }
@@ -537,9 +688,8 @@
         grid-template-columns: 1fr;
         gap: 1.15rem;
       }
-      .note-media,
-      .note-placeholder {
-        max-width: 260px;
+      .films-grid {
+        grid-template-columns: 1fr;
       }
       .card-footer {
         flex-direction: column;
@@ -571,13 +721,13 @@
       <a href="https://fallow.garden" target="_blank" rel="noopener" class="ecosystem-link">Part of fallow.garden ↗</a>
     </header>
 
-    <section class="hero">
-      <span class="hero-tag">Conversations &amp; Margin Notes on Inner Ecology</span>
-      <h1>You Are More Than You</h1>
-      <p>Quick, curious audio stories and illustrated book notes about the wild, living world inside and outside of you. What happens when we stop treating our bodies and brains like stubborn machines to fix, and start treating them like bustling internal gardens?</p>
-    </section>
-
     <main>
+      <section class="hero">
+        <span class="hero-tag">Conversations &amp; Margin Notes on Inner Ecology</span>
+        <h1>You Are More Than You</h1>
+        <p>Quick, curious audio stories and illustrated book notes about the wild, living world inside and outside of you. What happens when we stop treating our bodies and brains like stubborn machines to fix, and start treating them like bustling internal gardens?</p>
+      </section>
+
       <!-- Episodes Section -->
       <section aria-labelledby="episodes-heading">
         <h2 id="episodes-heading" class="section-title">Episodes</h2>
@@ -590,7 +740,7 @@
               <span>Episode 01</span>
               <span class="duration">5:09 min</span>
             </div>
-            <h2>You Are a Supraorganism: The Mind-Gut Connection &amp; Your Inner Multitudes</h2>
+            <h3>You Are a Supraorganism: The Mind-Gut Connection &amp; Your Inner Multitudes</h3>
             <p class="episode-summary">In a shift as profound as realizing the sun does not orbit the Earth, modern biology reveals that each of us is a walking ecosystem with more microbial cells than human ones. Explore how your gut acts as a real-time sensory organ—tasting what you eat, shaping your cravings, and conducting a constant chemical dialogue with your brain.</p>
             
             <ul class="takeaways">
@@ -599,12 +749,12 @@
               <li>How bacterial metabolites and dopamine signaling shape cravings, inflammation, and mental clarity.</li>
             </ul>
 
-            <div class="audio-player" data-audio="Audio/ep01-gut-brain.m4a">
-              <button class="play-btn" aria-label="Play Episode 1">
-                <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <div class="audio-player" data-audio="Audio/ep01-gut-brain.m4a" data-episode="Episode 1">
+              <button type="button" class="play-btn" aria-label="Play Episode 1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               </button>
               <div class="progress-wrap">
-                <input type="range" class="progress-bar" value="0" min="0" max="100" step="0.1">
+                <input type="range" class="progress-bar" aria-label="Seek Episode 1" value="0" min="0" max="100" step="0.1">
                 <div class="time-display">
                   <span class="current-time">0:00</span>
                   <span class="total-duration">5:09</span>
@@ -615,7 +765,7 @@
 
             <div class="card-footer">
               <span class="companion-label">Interactive Companion App:</span>
-              <a href="https://fallow.garden/episodes/multitudes/index.html" target="_blank" rel="noopener" class="btn-companion">Open Multitudes ↗</a>
+              <a href="https://fallow.garden/episodes/multitudes/" target="_blank" rel="noopener" class="btn-companion">Open Multitudes ↗</a>
             </div>
           </article>
 
@@ -625,7 +775,7 @@
               <span>Episode 02</span>
               <span class="duration">5:22 min</span>
             </div>
-            <h2>Your Body Is a Meadow: Why Your Internal Landscape Craves Wild Variety</h2>
+            <h3>Your Body Is a Meadow: Why Your Internal Landscape Craves Wild Variety</h3>
             <p class="episode-summary">Farms that only plant one thing are brittle; meadows with diversity endure. The <a href="https://microsetta.ucsd.edu/" target="_blank" rel="noopener" class="inline-link">American Gut Project</a> showed why dietary species diversity—aiming for 30 distinct plants weekly—builds resilience inside your colon.</p>
           
             <ul class="takeaways">
@@ -634,12 +784,12 @@
               <li>How to track botanical variety without calorie counts or obsession.</li>
             </ul>
 
-            <div class="audio-player" data-audio="Audio/ep02-inner-meadow.m4a">
-              <button class="play-btn" aria-label="Play Episode 2">
-                <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <div class="audio-player" data-audio="Audio/ep02-inner-meadow.m4a" data-episode="Episode 2">
+              <button type="button" class="play-btn" aria-label="Play Episode 2">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               </button>
               <div class="progress-wrap">
-                <input type="range" class="progress-bar" value="0" min="0" max="100" step="0.1">
+                <input type="range" class="progress-bar" aria-label="Seek Episode 2" value="0" min="0" max="100" step="0.1">
                 <div class="time-display">
                   <span class="current-time">0:00</span>
                   <span class="total-duration">5:22</span>
@@ -650,7 +800,7 @@
 
             <div class="card-footer">
               <span class="companion-label">Interactive Companion App:</span>
-              <a href="https://fallow.garden/episodes/inner-meadow" target="_blank" rel="noopener" class="btn-companion">Open Inner Meadow ↗</a>
+              <a href="https://fallow.garden/episodes/inner-meadow/" target="_blank" rel="noopener" class="btn-companion">Open Inner Meadow ↗</a>
             </div>
           </article>
 
@@ -660,7 +810,7 @@
               <span>Episode 03</span>
               <span class="duration">6:16 min</span>
             </div>
-            <h2>Your Body Is an Ancient Forest: How to Reseed a Devastated Ecosystem</h2>
+            <h3>Your Body Is an Ancient Forest: How to Reseed a Devastated Ecosystem</h3>
             <p class="episode-summary">An ancient forest doesn't regenerate from a single packet of flower seeds, and a wiped-out gut won't recover with just a store-bought pill. A practical guide to rebuilding your gut biome after a colonoscopy, antibiotics, or a stomach bug—pairing global healing foods with nervous system calm.</p>
             
             <ul class="takeaways">
@@ -669,12 +819,12 @@
               <li>Full range of foods to recover with including newly expanded global menu - from rice congee and dashi broth to simmered daikon, khichdi, and natto.</li>
             </ul>
 
-            <div class="audio-player" data-audio="Audio/ep03-repoopulate.m4a">
-              <button class="play-btn" aria-label="Play Episode 3">
-                <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <div class="audio-player" data-audio="Audio/ep03-repoopulate.m4a" data-episode="Episode 3">
+              <button type="button" class="play-btn" aria-label="Play Episode 3">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               </button>
               <div class="progress-wrap">
-                <input type="range" class="progress-bar" value="0" min="0" max="100" step="0.1">
+                <input type="range" class="progress-bar" aria-label="Seek Episode 3" value="0" min="0" max="100" step="0.1">
                 <div class="time-display">
                   <span class="current-time">0:00</span>
                   <span class="total-duration">6:16</span>
@@ -685,7 +835,7 @@
 
             <div class="card-footer">
               <span class="companion-label">Interactive Companion App:</span>
-              <a href="https://getrepoopulate.com" target="_blank" rel="noopener" class="btn-companion">Open Re-Poopulate ↗</a>
+              <a href="https://getrepoopulate.com/" target="_blank" rel="noopener" class="btn-companion">Open Re-Poopulate ↗</a>
             </div>
           </article>
 
@@ -701,8 +851,7 @@
           <!-- Margin Note 01 -->
           <article class="margin-note-card">
             <div class="note-media">
-              <!-- Save your clip from https://share.gemini.google/rCKohBKA2clc to Videos/note01-patience.mp4 -->
-              <video src="Videos/note01-patience.mp4" controls preload="metadata" playsinline></video>
+              <video src="Videos/note01-patience.mp4" controls preload="metadata" playsinline aria-label="Margin Note 1: Patience — Oliver Burkeman"></video>
             </div>
             <div class="note-body">
               <span class="note-source">Time Management for Mortals · Oliver Burkeman</span>
@@ -715,17 +864,108 @@
           <!-- Margin Note 02 -->
           <article class="margin-note-card">
             <div class="note-media">
-              <!-- Replace with <video src="Videos/note02-craving.mp4" controls preload="metadata" playsinline></video> once uploaded -->
-                <video src="Videos/note02-craving.mp4" controls preload="metadata" playsinline></video>
-                </div>
-              <div class="note-body">             
-                <span class="note-source">The Craving Mind · Judson Brewer</span>
+              <video src="Videos/note02-craving.mp4" controls preload="metadata" playsinline aria-label="Margin Note 2: Finding the Space to Resist Craving — Judson Brewer"></video>
+            </div>
+            <div class="note-body">             
+              <span class="note-source">The Craving Mind · Judson Brewer</span>
               <h3>Finding the Space to Resist Craving</h3>
               <p>Cravings feel like something you have to fill immediately—reach for the phone, open the fridge, refresh the page. In <em>The Craving Mind</em>, Judson Brewer explores the RAIN practice (Recognize, Allow, Investigate, Non-identify). RAIN is a kind of speed bump in the middle of your cravings. Instead of trying to power through an urge or caving to it on autopilot, you pay attention to it. Let the restlessness (and uncomfortableness) sit there without trying to shove it out the door. Spend some time to get a little nosy about what it actually feels like in your body—a tight jaw, a hollow buzz in your chest, a stray thought dressed up as an emergency.</p>
               <p>The last step is what actually shifts things: realizing that an urge showing up in your head isn't the same thing as you deciding to act on it. Once you stop treating every twitch of boredom or irritation like a personal mandate that needs instant relief, the craving runs out of steam on its own. You don't suddenly become immune to hooks, you just stop taking every one of them so personally.</p>
             </div>
           </article>
 
+        </div>
+      </section>
+
+      <!-- Short Films & Garden Guides Section -->
+      <section class="films-section" aria-labelledby="films-heading">
+        <h2 id="films-heading" class="section-title">Short Films &amp; Garden Guides</h2>
+        <p class="films-intro">Animated introductions and zone walkthroughs with Chip, Fern, and Odo—paired with the quiet, client-side tools on fallow.garden.</p>
+
+        <div class="films-grid">
+          <article class="film-card">
+            <div class="film-media">
+              <video src="Videos/NewFallowIntro.mp4" controls preload="metadata" playsinline aria-label="Welcome to fallow.garden introduction with Chip, Fern, and Odo"></video>
+            </div>
+            <div class="film-body">
+              <span class="film-tag">Introduction · Part 1</span>
+              <h3>Welcome to Fallow Garden</h3>
+              <p class="film-caption">Chip, Fern, and Odo introduce the quiet, client-side alternative to noisy feeds.</p>
+            </div>
+            <div class="film-footer">
+              <a href="https://fallow.garden/" target="_blank" rel="noopener" class="film-link">Visit fallow.garden ↗</a>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="film-media">
+              <video src="Videos/NEWFallowintropart2.mp4" controls preload="metadata" playsinline aria-label="Part 2 walkthrough of fallow.garden with Chip, Fern, and Odo"></video>
+            </div>
+            <div class="film-body">
+              <span class="film-tag">Introduction · Part 2</span>
+              <h3>The Walkthrough</h3>
+              <p class="film-caption">A quick tour of how the zones fit together—from attention ecology to finite days.</p>
+            </div>
+            <div class="film-footer">
+              <a href="https://fallow.garden/" target="_blank" rel="noopener" class="film-link">Browse all tools ↗</a>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="film-media">
+              <video src="Videos/Chip2Section.mp4" controls preload="metadata" playsinline aria-label="Zone I introduction: Chip explains The Fallow Mind"></video>
+            </div>
+            <div class="film-body">
+              <span class="film-tag">Zone I · The Fallow Mind</span>
+              <h3>Stepping Out of the Feed</h3>
+              <p class="film-caption">Chip on boredom, soft fascination, and seeing how rigged games hook attention.</p>
+            </div>
+            <div class="film-footer">
+              <a href="https://fallow.garden/#zone-1" target="_blank" rel="noopener" class="film-link">Explore Zone I tools ↗</a>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="film-media">
+              <video src="Videos/Fern2section.mp4" controls preload="metadata" playsinline aria-label="Zone II introduction: Fern explains Soil and Gut"></video>
+            </div>
+            <div class="film-body">
+              <span class="film-tag">Zone II · Soil &amp; Gut</span>
+              <h3>Tending Living Systems</h3>
+              <p class="film-caption">Fern on tending your internal biome and Mid-Atlantic pollinator beds like gardens.</p>
+            </div>
+            <div class="film-footer">
+              <a href="https://fallow.garden/#zone-2" target="_blank" rel="noopener" class="film-link">Explore Zone II tools ↗</a>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="film-media">
+              <video src="Videos/Odo2section.mp4" controls preload="metadata" playsinline aria-label="Zone III introduction: Odo explains The Long View and The Horizon"></video>
+            </div>
+            <div class="film-body">
+              <span class="film-tag">Zone III · The Long View</span>
+              <h3>Mapping Finite Days</h3>
+              <p class="film-caption">Odo on actuarial perspective, spoken memory baselines, and post-career pivots.</p>
+            </div>
+            <div class="film-footer">
+              <a href="https://fallow.garden/#zone-3" target="_blank" rel="noopener" class="film-link">Explore Zone III tools ↗</a>
+            </div>
+          </article>
+
+          <article class="film-card">
+            <div class="film-media">
+              <video src="Videos/getrenew2.mp4" controls preload="metadata" playsinline aria-label="Tending the Biome: 60-second animated spot on rebuilding gut flora"></video>
+            </div>
+            <div class="film-body">
+              <span class="film-tag">60-Sec Spot · Microbiome</span>
+              <h3>Tending the Biome</h3>
+              <p class="film-caption">An animated look at rebuilding your internal ecosystem after antibiotics or disruption.</p>
+            </div>
+            <div class="film-footer">
+              <a href="https://getrepoopulate.com/" target="_blank" rel="noopener" class="film-link">Explore Re-Poopulate ↗</a>
+            </div>
+          </article>
         </div>
       </section>
     </main>
@@ -739,7 +979,7 @@
         </div>
         <div class="footer-support-actions">
           <a href="https://buymeacoffee.com/davidmikosz" target="_blank" rel="noopener" class="btn-footer btn-coffee">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
               <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
               <line x1="6" y1="1" x2="6" y2="4"></line>
@@ -749,7 +989,7 @@
             <span>Buy me a coffee</span>
           </a>
           <a href="mailto:david.mikosz@gmail.com" class="btn-footer btn-contact">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="20" height="16" x="2" y="4" rx="2"></rect>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
             </svg>
@@ -768,8 +1008,40 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Custom Audio Player logic
+    // Custom Audio Player & Mutual-Exclusion Media logic
+    const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+    const PAUSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+
     const players = document.querySelectorAll('.audio-player');
+    const allVideos = document.querySelectorAll('video');
+
+    function setPlayButtonState(player, isPlaying) {
+      const btn = player.querySelector('.play-btn');
+      const label = player.dataset.episode || 'Episode';
+      btn.innerHTML = isPlaying ? PAUSE_ICON : PLAY_ICON;
+      btn.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} ${label}`);
+    }
+
+    function pauseAllMediaExcept(activeEl) {
+      players.forEach(p => {
+        const a = p.querySelector('audio');
+        if (a !== activeEl && !a.paused) {
+          a.pause();
+          setPlayButtonState(p, false);
+        }
+      });
+      allVideos.forEach(v => {
+        if (v !== activeEl && !v.paused) {
+          v.pause();
+        }
+      });
+    }
+
+    allVideos.forEach(video => {
+      video.addEventListener('play', () => {
+        pauseAllMediaExcept(video);
+      });
+    });
 
     players.forEach(player => {
       const audio = player.querySelector('audio');
@@ -779,7 +1051,7 @@
       const durationSpan = player.querySelector('.total-duration');
 
       function formatTime(seconds) {
-        if (isNaN(seconds)) return "0:00";
+        if (!isFinite(seconds) || seconds < 0) return "0:00";
         const mins = Math.floor(seconds / 60);
         const secs = Math.floor(seconds % 60);
         return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
@@ -790,36 +1062,42 @@
       });
 
       playBtn.addEventListener('click', () => {
-        document.querySelectorAll('audio').forEach(otherAudio => {
-          if (otherAudio !== audio) {
-            otherAudio.pause();
-            const otherBtn = otherAudio.closest('.audio-player').querySelector('.play-btn');
-            otherBtn.innerHTML = '<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
-          }
-        });
-
         if (audio.paused) {
+          pauseAllMediaExcept(audio);
           audio.play();
-          playBtn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+          setPlayButtonState(player, true);
         } else {
           audio.pause();
-          playBtn.innerHTML = '<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+          setPlayButtonState(player, false);
         }
       });
 
+      audio.addEventListener('pause', () => {
+        setPlayButtonState(player, false);
+      });
+
+      audio.addEventListener('play', () => {
+        setPlayButtonState(player, true);
+      });
+
       audio.addEventListener('timeupdate', () => {
+        if (!isFinite(audio.duration) || audio.duration <= 0) return;
         const percent = (audio.currentTime / audio.duration) * 100;
         progressBar.value = percent || 0;
         currentTimeSpan.textContent = formatTime(audio.currentTime);
       });
 
       progressBar.addEventListener('input', () => {
+        if (!isFinite(audio.duration) || audio.duration <= 0) {
+          progressBar.value = 0;
+          return;
+        }
         const seekTime = (progressBar.value / 100) * audio.duration;
         audio.currentTime = seekTime;
       });
 
       audio.addEventListener('ended', () => {
-        playBtn.innerHTML = '<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+        setPlayButtonState(player, false);
         progressBar.value = 0;
         currentTimeSpan.textContent = '0:00';
       });

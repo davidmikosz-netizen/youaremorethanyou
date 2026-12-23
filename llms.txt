@@ -1,0 +1,34 @@
+# You Are More Than You (youaremorethanyou.com)
+
+> Audio episodes, short films, and illustrated margin notes on the gut-brain axis, attention, internal rewilding, and microbial ecology. Companion media space to fallow.garden—100% static HTML, no accounts, zero long-term tracking.
+
+You Are More Than You explores what happens when we stop treating our bodies and minds like stubborn machines to fix and start tending them like living gardens. Every episode, margin note, and short film pairs directly with quiet, client-side interactive utilities across fallow.garden and its sister hubs.
+
+---
+
+## Episodes (Audio Dispatches)
+
+- **Episode 01 — You Are a Supraorganism: The Mind-Gut Connection & Your Inner Multitudes** (5:09): The vagus nerve superhighway, GI tract taste receptors, and how bacterial metabolites shape cravings and mental clarity. Companion tool: [The Multitudes Within](https://fallow.garden/episodes/multitudes/).
+- **Episode 02 — Your Body Is a Meadow: Why Your Internal Landscape Craves Wild Variety** (5:22): The American Gut Project, distinct plant fibers feeding specialized microbial niches, and tracking 30+ weekly plant species. Companion tool: [The Inner Meadow](https://fallow.garden/episodes/inner-meadow/).
+- **Episode 03 — Your Body Is an Ancient Forest: How to Reseed a Devastated Ecosystem** (6:16): Practical gut recovery after antibiotics, colonoscopy, or stomach bugs—pairing vagus-nerve calm with global healing foods. Companion hub: [Re-Poopulate](https://getrepoopulate.com/).
+
+## Margin Notes (Illustrated Book Notes)
+
+- **Patience** (*Time Management for Mortals*, Oliver Burkeman): Jennifer Roberts' three-hour painting exercise and how unhurried looking breaks productivity-clock anxiety.
+- **Finding the Space to Resist Craving** (*The Craving Mind*, Judson Brewer): The RAIN practice (Recognize, Allow, Investigate, Non-identify) as a pause between urge and autopilot.
+
+## Short Films & Garden Guides
+
+- **Welcome to Fallow Garden (Part 1)** & **The Walkthrough (Part 2)**: Chip, Fern, and Odo introduce the quiet, client-side tool anthology at [fallow.garden](https://fallow.garden/).
+- **Zone I — Stepping Out of the Feed**: Chip introduces [The Fallow Mind](https://fallow.garden/#zone-1).
+- **Zone II — Tending Living Systems**: Fern introduces [Soil & Gut](https://fallow.garden/#zone-2).
+- **Zone III — Mapping Finite Days**: Odo introduces [The Long View & The Horizon](https://fallow.garden/#zone-3).
+- **Tending the Biome** (60-sec animated spot): Rebuilding your internal ecosystem after antibiotics or disruption, paired with [Re-Poopulate](https://getrepoopulate.com/).
+
+---
+
+## Related Ecosystem
+
+- [fallow.garden](https://fallow.garden/): Main client-side anthology of restorative web tools (attention ecology, gut biome, native botany, finite days, and retirement planning).
+- [fallow.garden/llms.txt](https://fallow.garden/llms.txt): Full machine-readable index of the Fallow Garden ecosystem.
+- [Re-Poopulate](https://getrepoopulate.com/): Acute gut rewilding and post-shock recovery guide.
